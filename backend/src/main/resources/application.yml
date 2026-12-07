@@ -1,0 +1,74 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sentineltwin
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sentineltwin
+    username: sentineltwin
+    password: sentineltwin
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+sentineltwin:
+  jwt:
+    secret: sentineltwin-dev-jwt-secret-key-2026
+    expiration-ms: 86400000
+  atpe:
+    incident-threshold: 25
+    corroboration-window-minutes: 15
+    weights:
+      room-sensitivity: 24
+      authorization: 32
+      event-severity: 28
+      person-context: 6
+      detection-confidence: 5
+      supporting-evidence: 5
+    thresholds:
+      low-max: 24
+      medium-max: 49
+      high-max: 74
+    sensitivity:
+      PUBLIC: 0.15
+      MODERATE: 0.55
+      HIGH: 0.80
+      CRITICAL: 1.0
+    authorization:
+      AUTHORIZED: 0.0
+      NOT_APPLICABLE: 0.35
+      UNKNOWN: 0.65
+      UNAUTHORIZED: 1.0
+    event-severity:
+      AUTHORIZED_ENTRY: 0.0
+      SUSPICIOUS_ACTIVITY: 0.62
+      UNAUTHORIZED_ACCESS: 0.88
+      DANGEROUS_OBJECT: 0.94
+      FIRE_ALARM: 1.0
+    person-context:
+      STAFF: 0.10
+      VISITOR: 0.35
+      NONE: 0.25
+      UNKNOWN: 0.75
+    evidence:
+      camera: 0.45
+      sensor: 0.45
+      corroboration-step: 0.15
+      corroboration-cap: 0.30
+    minimum-scores:
+      FIRE_ALARM: 88
+      DANGEROUS_OBJECT: 76
